@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAYTOU KOOM</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#232d6b">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script src="config.js"></script>
+<meta name="claude:search" content="Prototype v2 d’une application de gestion de boutique pour commerçants au Sénégal. Tableau de bord automatique, assistant vocal Awa, caisse à icônes, stock avec alertes, crédits clients, bilan et sauvegarde. Style appli mobile, couleurs indigo et safran.">
+<style>
+:root{--bg:#f4f1ec;--card:#fff;--ink:#1b1f3b;--mute:#6b6f86;--ind:#232d6b;--sun:#f2b01e;--ok:#1e8e4e;--no:#c8372d;--line:#e2ddd3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142b;--card:#1d2146;--ink:#f1efe9;--mute:#a4a8c4;--ind:#3a49a8;--line:#2e3366}}
+:root[data-theme="dark"]{--bg:#12142b;--card:#1d2146;--ink:#f1efe9;--mute:#a4a8c4;--ind:#3a49a8;--line:#2e3366}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column}
+header{background:var(--ind);color:#fff;padding:12px 16px;font-weight:700;font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header small{font-weight:400;font-size:12px;opacity:.8;flex:1}
+main{flex:1;overflow-y:auto;padding:14px}
+nav{display:flex;border-top:1px solid var(--line);background:var(--card)}
+nav button{flex:1;border:0;background:none;color:var(--mute);padding:8px 0;font-size:12px;min-height:62px;cursor:pointer}
+nav button span{display:block;font-size:25px}nav button.on{color:var(--ind);font-weight:700}
+.ban{border-radius:16px;padding:12px 16px;margin-bottom:12px;color:#fff}.ban p{margin:2px 0 0}.ban.good{background:var(--ok)}.ban.warn{background:#c26a12}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}.kpi b{display:block;font-size:21px}.kpi small{color:var(--mute)}
+.al{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.mic{display:block;margin:10px auto;width:150px;height:150px;border-radius:50%;border:0;background:var(--sun);font-size:66px;cursor:pointer;box-shadow:0 0 0 12px rgba(242,176,30,.25)}
+.mic.listen{animation:p 1s infinite}@keyframes p{50%{box-shadow:0 0 0 26px rgba(242,176,30,.1)}}
+@media (prefers-reduced-motion:reduce){.mic.listen{animation:none}}
+.bub{text-align:center;color:var(--mute);min-height:24px;margin:2px 0 10px}
+.say{display:flex;gap:8px;margin-bottom:8px}
+.say input,.big{flex:1;min-width:0;padding:13px;font-size:17px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.big{width:100%;flex:none;text-align:center;font-size:20px;margin:8px 0}
+.btn{border:0;border-radius:12px;padding:13px 18px;font-size:17px;font-weight:700;color:#fff;background:var(--ind);cursor:pointer;min-height:50px}
+.btn.ghost{background:none;color:var(--mute);font-weight:400;width:100%;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px 12px;font-size:14px;color:var(--ink);cursor:pointer}.chip.on{background:var(--ind);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.prod{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 4px;font-size:14px;text-align:center;color:var(--ink);cursor:pointer}
+.prod span{display:block;font-size:36px}.prod.on{border-color:var(--sun);background:rgba(242,176,30,.18)}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;width:100%;color:var(--ink);font-size:17px;text-align:left}
+.av{width:44px;height:44px;border-radius:50%;background:var(--ind);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.row b{margin-left:auto;font-size:19px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ok)}.bar.low i{background:var(--no)}
+.step{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0;font-size:30px;font-weight:700}
+.step button{width:60px;height:60px;border-radius:50%;border:2px solid var(--ind);background:none;color:var(--ink);font-size:30px;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(10,12,30,.7);display:none;align-items:flex-end;justify-content:center;z-index:5}.modal.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));text-align:center}
+.sheet .ic{font-size:60px}.sheet h2{margin:6px 0 4px;font-size:25px}.sheet p{margin:0 0 14px;color:var(--mute)}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.yn button{border:0;border-radius:16px;padding:18px 0;font-size:21px;font-weight:700;color:#fff;cursor:pointer;min-height:76px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:15px;display:none;z-index:6;max-width:90%}
+h3{margin:4px 0 10px}.res div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
+textarea{width:100%;height:150px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px;font:13px monospace}
+.log{color:var(--mute);font-size:15px;padding:6px 0;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>SAYTOU KOOM <small>Prototype v2</small><button id="lang" class="chip" style="background:none;color:#fff;border:2px solid #fff;font-weight:700" onclick="lang()" aria-label="Changer de langue">FR</button></header>
+  <main id="view"></main>
+  <nav id="nav"></nav>
+</div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+//PARSER-START
+var P=[["riz","🍚","Riz",["riz","ceeb"],15000,12,3],["sucre","🍬","Sucre",["sucre","sukar"],700,30,8],["huile","🛢️","Huile",["huile","diw"],1500,15,4],["pain","🥖","Pain",["pain","mburu","baguette"],150,60,20],["lait","🥛","Lait",["lait"],500,20,6],["savon","🧼","Savon",["savon","saabu"],300,25,8],["oignon","🧅","Oignon",["oignon","sooble","soble"],500,18,5],["tomate","🍅","Tomate",["tomate"],300,10,4],["poisson","🐟","Poisson",["poisson","jen"],1500,8,3],["oeuf","🥚","Œufs",["oeuf"],100,40,12],["the","🍵","Thé",["the","attaya"],200,22,6],["eau","💧","Eau",["eau","ndox"],250,36,10],["farine","🌾","Farine",["farine"],600,14,4],["pate","🍝","Pâtes",["pate","spaghetti"],400,20,6]];
+var D=[["transport","🚌","Transport"],["electricite","💡","Électricité"],["loyer","🏠","Loyer"],["salaire","👷","Salaire"],["telephone","📱","Téléphone"],["autre","🧾","Autre"]];
+var NW={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,vingt:20,trente:30,quarante:40,cinquante:50,soixante:60,benn:1,naar:2,nett:3,nent:4,juroom:5,fukk:10};
+var S={v:45000,a:18000,d:3000,cr:{Fatou:5000,Moussa:12000,Ndeye:3000},st:{},log:[]};
+P.forEach(function(p){S.st[p[0]]=p[5]});
+function nz(s){return s.toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g," ")}
+function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++)m[i]=[i];for(j=1;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return m[a.length][b.length]}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function nums(t){t=t.replace(/(\d)[\s.](?=\d{3}\b)/g,"$1");var tk=t.match(/\d+|[a-z]+/g)||[],out=[],cur=0,tot=0,has=0,ld=0;
+ function fl(){if(has)out.push(tot+cur);cur=tot=has=0;ld=0}
+ tk.forEach(function(w){var dg=/^\d/.test(w),v=dg?+w:NW[w];
+  if(v!==undefined){if(dg&&ld)fl();cur+=v;has=1;ld=dg?1:0}
+  else if(w=="cent"||w=="cents"){has=1;cur=(cur||1)*100;ld=0}
+  else if(w=="mille"){has=1;tot+=(cur||1)*1000;cur=0;ld=0}
+  else fl()});fl();return out}
+function interpret(raw){
+ var t=nz(raw),tk=(t.match(/[a-z]+/g)||[]).map(function(w){return w.replace(/s$/,"")}),n=nums(t),
+ has=function(r){return r.test(t)},dr=/\bderem\b/.test(t),prod=null,cl=null,dep=null;
+ P.forEach(function(p){p[3].forEach(function(a){if(tk.indexOf(a)>-1)prod=p})});
+ D.forEach(function(d){if(tk.indexOf(d[0])>-1)dep=d});
+ Object.keys(S.cr).forEach(function(c){var k=nz(c);if(tk.some(function(w){return w==k||(k.length>4&&w.length>3&&lev(w,k)<=1)}))cl=c});
+ if(has(/qui me doit|mes dettes|mes bor|qui a une dette/))return{k:"nav",tab:"cr"};
+ if(prod&&has(/il reste|stock|reste|combien de/))return{k:"stock",prod:prod};
+ if(has(/combien|bilan|situation|resume/))return{k:"nav",tab:"home",say:1};
+ var isR=has(/rembours|paye|delloo|a donne/),isC=has(/\bdoit\b|credit|\bbor\b/),isV=has(/vend|vente|jaay/),isA=has(/achet|achat|jend/),qty=1,amt=0,ex=true,f=isA?.8:1;
+ if(n.length){amt=n[n.length-1];if(prod&&n.length>1)qty=n[0];else if(prod&&amt<100){qty=amt;amt=prod[4]*qty*f;ex=false}}
+ else if(prod&&(isV||isA)){amt=prod[4]*f;ex=false}
+ if(dr&&ex)amt*=5;if(ex&&qty>1&&has(/chacun|piece|l unite|l un\b/))amt*=qty;amt=Math.round(amt/10)*10;var sd=dr&&ex;
+ if(isR&&cl&&amt)return{k:"remb",cl:cl,amt:amt,dr:sd};
+ if(isC&&amt){if(!cl){var m=t.match(/([a-z]+) (me )?doit/);if(m&&m[1]!="qui")cl=cap(m[1])}if(cl)return{k:"cred",cl:cl,amt:amt,dr:sd}}
+ if(isV&&amt)return{k:"vente",prod:prod,qty:qty,amt:amt,dr:sd};
+ if(isA&&amt)return{k:"achat",prod:prod,qty:qty,amt:amt,dr:sd};
+ if((dep||has(/depense/))&&amt)return{k:"dep",cat:dep||D[5],amt:amt,dr:sd};
+ return{k:"?"}}
+//PARSER-END
+var U={tab:"home",mode:"vente",sel:null,qty:1,amt:0},snaps=[],pend=null,fails=0,di=0,L="fr";
+var DEMO=["J’ai vendu 3 sacs de riz","Fatou me doit 5 000","Transport 2 000 francs","Moussa a payé 2 000","Combien j’ai vendu aujourd’hui ?","Il reste combien de riz ?","J’ai acheté 10 sucre","2 pains à 500 dërëm"];
+var MN=[["sell","vente","🛒","Vendre"],["sell","achat","📦","Acheter"],["sell","dep","🧾","Dépenses"],["stk","","🗃️","Stock"],["cr","","📒","Crédits"],["bil","","📊","Bilan"],["sav","","💾","Sauvegarde"],["lic","","🔑","Abonnement"]];
+function $(i){return document.getElementById(i)}
+function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" F"}
+function F(a){return fmt(a.amt)+(a.dr?" ("+a.amt/5+" dërëm)":"")}
+function tot(){var s=0;for(var k in S.cr)s+=S.cr[k];return s}
+function lowp(p){return S.st[p[0]]<=p[6]}
+function load(){try{var j=JSON.parse(localStorage.getItem("sk"));if(j&&j.cr&&j.st&&j.log){S=j}}catch(e){}}
+function save(){try{localStorage.setItem("sk",JSON.stringify(S))}catch(e){}}
+function say(t){var b=$("bub");if(b)b.textContent="Awa : "+t;try{var u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},2400)}
+function sit(){var b=S.v-S.a-S.d,l=P.filter(lowp).length,t=tot();return "Ventes du jour "+S.v+" francs, bénéfice estimé "+b+" francs. "+(l?l+" produit"+(l>1?"s":"")+" bientôt fini"+(l>1?"s":"")+". ":"Stock correct. ")+(t?t+" francs vous sont dus.":"Aucun crédit en cours.")}
+function go(t){U.tab=t;render()}
+function lang(){L=L=="fr"?"wo":"fr";$("lang").textContent=L.toUpperCase();toast(L=="wo"?"Wolof (à faire valider)":"Français")}
+function parse(text){var r=interpret(text);
+ if(r.k=="nav"){go(r.tab);if(r.say)say(sit());return}
+ if(r.k=="stock"){say(r.prod[2]+" : "+S.st[r.prod[0]]+" en stock.");go("stk");return}
+ if(r.k=="?"){fails++;if(fails>=2){fails=0;say("Je n’ai pas compris. Utilisons les boutons.");U.mode="vente";go("sell")}else say("Je n’ai pas compris. Pouvez-vous répéter ?");return}
+ fails=0;propose(r)}
+function desc(a){var p=a.prod,q=p?a.qty+" "+p[2]+", ":"",u=a.qty>1&&p?" ("+fmt(a.amt/a.qty)+" pièce)":"";
+ return a.k=="vente"?(p?q:"Vente, ")+F(a)+u:a.k=="achat"?"Achat "+q+F(a)+u:a.k=="dep"?a.cat[2]+" "+F(a):a.k=="cred"?a.cl+" vous doit "+F(a):a.cl+" a payé "+F(a)}
+function icn(a){return a.prod?a.prod[1]:a.k=="dep"?a.cat[1]:{vente:"🛒",achat:"📦",cred:"📒",remb:"💵"}[a.k]}
+function propose(a){if(LIC.st=="expire"){toast("Abonnement terminé : lecture seule");go("lic");return}pend=a;var d=desc(a);$("sheet").innerHTML='<div class="ic">'+icn(a)+'</div><h2>'+d+'</h2><p>'+(L=="wo"?"Dafa baax ?":"C’est bon ?")+'</p><div class="yn"><button style="background:var(--no)" onclick="yes(false)">Déedéet ✕</button><button style="background:var(--ok)" onclick="yes(true)">Waaw ✓</button></div>';$("modal").className="modal on";say(d+". C’est bon ?")}
+function closeM(){$("modal").className="modal"}
+function yes(ok){closeM();if(ok&&pend){commit(pend);toast("Enregistré ✓")}else toast("Annulé");pend=null;U.sel=null;render()}
+function commit(a){snaps.push(JSON.stringify(S));var p=a.prod;
+ if(a.k=="vente"){S.v+=a.amt;if(p)S.st[p[0]]=Math.max(0,S.st[p[0]]-a.qty)}
+ if(a.k=="achat"){S.a+=a.amt;if(p)S.st[p[0]]+=a.qty}
+ if(a.k=="dep")S.d+=a.amt;
+ if(a.k=="cred")S.cr[a.cl]=(S.cr[a.cl]||0)+a.amt;
+ if(a.k=="remb")S.cr[a.cl]=Math.max(0,(S.cr[a.cl]||0)-a.amt);
+ S.log.unshift({t:new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),x:desc(a),i:icn(a)});S.log=S.log.slice(0,30);save();
+ if(a.k=="vente"&&p&&lowp(p))say("Attention, il reste peu de "+p[2]+".")}
+function undo(){if(!snaps.length)return toast("Rien à annuler");S=JSON.parse(snaps.pop());save();toast("Dernière action annulée");render()}
+function listen(){var m=$("mic"),R=window.SpeechRecognition||window.webkitSpeechRecognition;m.classList.add("listen");
+ function demo(){setTimeout(function(){m.classList.remove("listen");var t=DEMO[di++%DEMO.length];$("txt").value=t;parse(t)},900)}
+ if(!R)return demo();
+ try{var r=new R();r.lang="fr-FR";r.onresult=function(e){m.classList.remove("listen");var t=e.results[0][0].transcript;$("txt").value=t;parse(t)};r.onerror=function(){toast("Micro indisponible : phrase d’exemple");demo()};r.onend=function(){m.classList.remove("listen")};r.start()}catch(e){demo()}}
+function typed(){var v=$("txt").value;if(v)parse(v)}
+function mgo(i){var m=MN[i];U.tab=m[0];if(m[1])U.mode=m[1];U.sel=null;U.qty=1;render()}
+function pk(i){U.sel=i;U.mode="vente";U.qty=1;U.amt=P[i][4];go("sell")}
+function rs(i){U.sel=i;U.mode="achat";U.qty=10;U.amt=defAmt();go("sell")}
+function defAmt(){return Math.round(P[U.sel][4]*U.qty*(U.mode=="achat"?.8:1)/10)*10}
+function srch(){var q=nz($("q").value).trim(),h="";
+ if(!q){$("sres").innerHTML=menuHTML();return}
+ MN.forEach(function(m,i){if(nz(m[3]).indexOf(q)>-1)h+='<button class="prod" onclick="mgo('+i+')"><span>'+m[2]+'</span>'+m[3]+'</button>'});
+ P.forEach(function(p,i){if(nz(p[2]).indexOf(q)>-1||p[3].some(function(a){return a.indexOf(q)==0}))h+='<button class="prod" onclick="pk('+i+')"><span>'+p[1]+'</span>'+p[2]+'</button>'});
+ $("sres").innerHTML=h?h:'<p class="hint">Rien trouvé</p>'}
+function menuHTML(){return MN.map(function(m,i){return'<button class="prod" onclick="mgo('+i+')"><span>'+m[2]+'</span>'+m[3]+'</button>'}).join("")}
+function vHome(){var b=S.v-S.a-S.d,lw=[],big=[],h;P.forEach(function(p,i){if(lowp(p))lw.push(i)});for(var c in S.cr)if(S.cr[c]>=10000)big.push(c);
+ var bad=b<0||lw.length>2;
+ h=licBan()+'<div class="ban '+(bad?"warn":"good")+'"><b>'+(bad?"⚠️ À surveiller":"✅ Tout va bien")+'</b><p>Bénéfice estimé : <b>'+fmt(b)+'</b></p></div>'
+ +'<div class="kpis">'+[["🛒","Ventes du jour",fmt(S.v)],["📒","On me doit",fmt(tot())],["🗃️","Produits bas",lw.length],["🧾","Dépenses",fmt(S.d)]].map(function(k){return'<div class="kpi"><small>'+k[0]+" "+k[1]+'</small><b>'+k[2]+'</b></div>'}).join("")+'</div>';
+ if(lw.length||big.length)h+='<div class="al">'+lw.map(function(i){return'<button class="chip" onclick="rs('+i+')">⚠️ '+P[i][1]+" "+P[i][2]+" : "+S.st[P[i][0]]+'</button>'}).join("")+big.map(function(c){return'<button class="chip" onclick="go(\'cr\')">📒 '+c+" doit "+fmt(S.cr[c])+'</button>'}).join("")+'</div>';
+ h+='<button class="btn" style="width:100%" onclick="say(sit())">🔊 Écouter la situation</button>'
+ +'<button class="mic" id="mic" onclick="listen()" aria-label="Parler à Awa">🎤</button><div class="bub" id="bub">Touchez et parlez à Awa</div>'
+ +'<div class="say"><input id="txt" placeholder="Ou écrivez une phrase" aria-label="Phrase"><button class="btn" onclick="typed()">OK</button></div>'
+ +'<input class="big" id="q" placeholder="🔍 Chercher un menu ou un produit" oninput="srch()"><div class="grid" id="sres">'+menuHTML()+'</div>'
+ +'<h3>Dernières opérations</h3>'+(S.log.slice(0,3).map(function(l){return'<div class="log">'+l.i+" "+l.t+" · "+l.x+'</div>'}).join("")||'<p class="hint">Aucune opération</p>')
+ +'<button class="btn ghost" onclick="undo()">↩ Annuler la dernière action</button>';return h}
+function pgrid(q){q=nz(q||"").trim();return P.map(function(p,i){return(!q||nz(p[2]).indexOf(q)>-1||p[3].some(function(a){return a.indexOf(q)==0}))?'<button class="prod'+(U.sel===i?" on":"")+'" onclick="selP('+i+')"><span>'+p[1]+'</span>'+p[2]+'</button>':""}).join("")}
+function pg(){$("pg").innerHTML=pgrid($("q2").value)}
+function selP(i){U.sel=i;U.qty=1;if(U.mode!="dep")U.amt=defAmt();render()}
+function stp(d){U.qty=Math.max(1,U.qty+d);U.amt=defAmt();render()}
+function valid(){var a=parseInt($("amt").value||"0",10);if(U.sel===null||!a)return toast("Choisissez un article et un prix");
+ propose(U.mode=="dep"?{k:"dep",cat:D[U.sel],amt:a}:{k:U.mode,prod:P[U.sel],qty:U.qty,amt:a})}
+function vSell(){var m=U.mode,h='<div class="chips">'+[["vente","🛒 Vente"],["achat","📦 Achat"],["dep","🧾 Dépense"]].map(function(x){return'<button class="chip'+(m==x[0]?" on":"")+'" onclick="U.mode=\''+x[0]+'\';U.sel=null;render()">'+x[1]+'</button>'}).join("")+'</div>';
+ if(m=="dep")h+='<div class="grid">'+D.map(function(d,i){return'<button class="prod'+(U.sel===i?" on":"")+'" onclick="U.sel='+i+';render()"><span>'+d[1]+'</span>'+d[2]+'</button>'}).join("")+'</div>';
+ else h+='<input class="big" id="q2" placeholder="🔍 Chercher un produit" oninput="pg()"><div class="grid" id="pg">'+pgrid("")+'</div>';
+ if(U.sel!==null){if(m!="dep")h+='<div class="step"><button onclick="stp(-1)" aria-label="Moins">−</button>'+U.qty+'<button onclick="stp(1)" aria-label="Plus">+</button></div>';
+  h+='<input class="big" id="amt" type="number" inputmode="numeric" placeholder="Prix total en francs" value="'+(U.amt||"")+'"><button class="btn" style="width:100%;background:var(--ok)" onclick="valid()">Valider</button>'}
+ return h}
+function vStk(){return'<h3>Stock</h3>'+P.map(function(p,i){var q=S.st[p[0]],lo=lowp(p);return'<div class="row"><span style="font-size:32px">'+p[1]+'</span><div style="flex:1">'+p[2]+(lo?' ⚠️':'')+'<div class="bar'+(lo?" low":"")+'"><i style="width:'+Math.min(100,q/(p[6]*4)*100)+'%"></i></div></div><b>'+q+'</b><button class="chip" onclick="rs('+i+')">＋</button></div>'}).join("")}
+function cm(c){$("sheet").innerHTML='<div class="ic">📒</div><h2>'+c+'</h2><p>Doit actuellement '+fmt(S.cr[c])+'</p><input class="big" id="ca" type="number" inputmode="numeric" placeholder="Montant en francs"><div class="yn"><button style="background:var(--ok)" onclick="cact(\''+c+'\',\'remb\')">A payé</button><button style="background:var(--ind)" onclick="cact(\''+c+'\',\'cred\')">Doit en plus</button></div><button class="btn ghost" onclick="closeM()">Fermer</button>';$("modal").className="modal on"}
+function cact(c,k){var a=parseInt($("ca").value||"0",10);if(!a)return toast("Entrez un montant");propose({k:k,cl:c,amt:a})}
+function addC(){var n=cap($("nc").value.trim());if(!n)return;if(!S.cr[n])S.cr[n]=0;save();render()}
+function vCr(){var h='<h3>Ceux qui me doivent</h3>';for(var c in S.cr)h+='<button class="row" onclick="cm(\''+c+'\')"><div class="av">'+c[0]+'</div>'+c+'<b>'+fmt(S.cr[c])+'</b></button>';
+ return h+'<div class="row" style="background:none;border-style:dashed"><b style="margin:0">Total : '+fmt(tot())+'</b></div><div class="say"><input id="nc" placeholder="Nouveau client"><button class="btn" onclick="addC()">Ajouter</button></div>'}
+function vBil(){var b=S.v-S.a-S.d;return'<h3>Bilan du jour</h3><div class="res"><div>Ventes<b>'+fmt(S.v)+'</b></div><div>Achats<b>'+fmt(S.a)+'</b></div><div>Dépenses<b>'+fmt(S.d)+'</b></div><div style="font-size:21px;font-weight:700">Bénéfice estimé<b>'+fmt(b)+'</b></div></div><button class="btn" style="width:100%;margin:14px 0" onclick="say(sit())">🔊 Écouter le bilan</button><h3>Historique</h3>'+(S.log.map(function(l){return'<div class="log">'+l.i+" "+l.t+" · "+l.x+'</div>'}).join("")||'<p class="hint">Aucune opération</p>')+'<button class="btn ghost" onclick="undo()">↩ Annuler la dernière action</button>'}
+function vSav(){return'<h3>Sauvegarde</h3><p class="hint" style="text-align:left">Copiez ce texte et gardez-le (WhatsApp, e-mail). Pour restaurer, collez-le ici puis touchez Restaurer.</p><textarea id="sv">'+JSON.stringify(S)+'</textarea><div class="yn" style="margin-top:10px"><button class="btn" onclick="cp()">Copier</button><button class="btn" style="background:var(--ok)" onclick="rest()">Restaurer</button></div><button class="btn ghost" onclick="reset()">Remettre les données de démonstration</button>'}
+function cp(){var e=$("sv");e.select();try{navigator.clipboard.writeText(e.value);toast("Copié ✓")}catch(x){toast("Sélectionnez et copiez le texte")}}
+function rest(){try{var j=JSON.parse($("sv").value);if(!(j&&j.cr&&j.st&&j.log))throw 0;S=j;save();toast("Données restaurées ✓");go("home")}catch(e){toast("Texte de sauvegarde invalide")}}
+function reset(){try{localStorage.removeItem("sk")}catch(e){}location.reload()}
+function render(){var T=[["home","🏠","Accueil"],["sell","🛒","Caisse"],["stk","🗃️","Stock"],["cr","📒","Crédits"],["bil","📊","Bilan"]],f={home:vHome,sell:vSell,stk:vStk,cr:vCr,bil:vBil,sav:vSav,lic:vLic};
+ $("view").innerHTML=f[U.tab]();$("nav").innerHTML=T.map(function(t){return'<button class="'+(U.tab==t[0]?"on":"")+'" onclick="U.sel=null;go(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join("")}
+var LIC={st:"libre",days:0};
+//LIC-START
+function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function vfy(tok){return new Promise(function(res){try{if(!window.SK_PUB)return res(null);var p=tok.trim().split(".");if(p.length!=2)return res(null);
+ crypto.subtle.importKey("jwk",window.SK_PUB,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]).then(function(k){return crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},k,b64u(p[1]),b64u(p[0]))}).then(function(g){if(!g)return res(null);res(JSON.parse(new TextDecoder().decode(b64u(p[0]))))}).catch(function(){res(null)})}catch(e){res(null)}})}
+//LIC-END
+function devId(){try{var d=localStorage.getItem("sk_dev");if(!d){var a=new Uint8Array(6);crypto.getRandomValues(a);d=Array.prototype.map.call(a,function(x){return"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%32]}).join("");d=d.slice(0,3)+"-"+d.slice(3);localStorage.setItem("sk_dev",d)}return d}catch(e){return"SANS-STOCKAGE"}}
+function today(){return new Date().toISOString().slice(0,10)}
+function chk(){if(!window.SK_PUB){LIC={st:"libre",days:0};render();return}
+ var fi,tok="";try{fi=localStorage.getItem("sk_first");if(!fi){fi=today();localStorage.setItem("sk_first",fi)}tok=localStorage.getItem("sk_lic")||""}catch(e){fi=today()}
+ var tr=30-Math.floor((Date.now()-new Date(fi))/864e5);
+ function fin(o){if(o&&(o.d=="*"||o.d==devId())&&o.e>=today())LIC={st:"actif",days:Math.round((new Date(o.e)-new Date(today()))/864e5),e:o.e};else LIC=tr>0?{st:"essai",days:tr}:{st:"expire",days:0};render()}
+ if(tok)vfy(tok).then(fin);else fin(null)}
+function activ(){var t=$("lk").value.trim();vfy(t).then(function(o){if(!o)return toast("Clé invalide");if(o.d!="*"&&o.d!=devId())return toast("Cette clé est pour un autre téléphone");if(o.e<today())return toast("Cette clé est expirée");try{localStorage.setItem("sk_lic",t)}catch(e){}toast("Abonnement activé ✓");chk()})}
+function pl(n){return n+" jour"+(n>1?"s":"")+" restant"+(n>1?"s":"")}
+function licBan(){if(LIC.st=="essai"||LIC.st=="expire"||(LIC.st=="actif"&&LIC.days<=7)){var m=LIC.st=="expire"?"🔒 Abonnement terminé : lecture seule":LIC.st=="essai"?"⏳ Essai gratuit : "+pl(LIC.days):"🔑 Abonnement : "+pl(LIC.days);return'<button class="chip" style="width:100%;margin-bottom:10px" onclick="go(\'lic\')">'+m+'</button>'}return""}
+function vLic(){var s={libre:"Version libre (licences non activées)",essai:"Essai gratuit : "+pl(LIC.days),actif:"Abonnement actif jusqu’au "+LIC.e+" ("+pl(LIC.days)+")",expire:"Abonnement terminé : l’application est en lecture seule"}[LIC.st];
+ return'<h3>🔑 Abonnement</h3><div class="ban '+(LIC.st=="expire"?"warn":"good")+'"><b>'+s+'</b></div><div class="row"><span>Code de mon téléphone</span><b style="font-size:20px">'+devId()+'</b></div><p class="hint" style="text-align:left">Envoyez ce code à l’éditeur pour recevoir votre clé, puis collez-la ci-dessous.</p><textarea id="lk" placeholder="Collez la clé ici"></textarea><button class="btn" style="width:100%;margin-top:10px;background:var(--ok)" onclick="activ()">Activer</button><p class="hint">Vos données restent toujours accessibles, même sans abonnement (menu Sauvegarde).</p>'}
+load();render();chk();
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+</script>
+</body>
+</html>
